@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff5470">
+<title>قهرمانان کوچولوی شب یلدا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ff5470;--red:#e83e5b;--green:#159b70;--mint:#d9fff0;--yellow:#ffd65a;--ink:#29304b;--cream:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff1d6,#ffe0e8 48%,#d9fff1);overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-30px;width:10px;height:15px;border-radius:4px;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffffd9;border:2px solid #fff;border-radius:22px;padding:12px 18px;box-shadow:0 8px 24px #a84c6020}
+.brand{font-weight:900;color:#d93458;font-size:clamp(16px,3vw,23px)}
+.designer{background:#fff0b8;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.hero{text-align:center;padding:22px 10px 12px}
+h1{font-size:clamp(27px,5vw,48px);margin:8px 0;color:#d93458;text-shadow:2px 3px #fff}
+.subtitle{font-size:clamp(14px,2.4vw,18px);font-weight:700}
+.fruit-row{font-size:clamp(27px,5vw,44px);letter-spacing:7px;margin:6px}
+.panel{background:#ffffffed;border:3px solid white;border-radius:28px;padding:clamp(16px,3vw,30px);box-shadow:0 14px 35px #8f4b6020}
+.welcome{max-width:650px;margin:10px auto 28px;text-align:center}
+.welcome h2{color:#159b70;margin-top:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
+.fields label{font-weight:800;font-size:14px}
+.fields label:first-child{grid-column:1/-1}
+input{width:100%;margin-top:6px;border:2px solid #f5c5ce;border-radius:14px;padding:13px;background:#fffdf9;outline:none}
+input:focus{border-color:var(--green)}
+.primary{background:linear-gradient(135deg,#ff5470,#ed3e61);color:white;padding:13px 26px;border-radius:16px;font-weight:900;box-shadow:0 5px 0 #bd2c4a;transition:.15s}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #bd2c4a}
+.secondary{background:#e2fff3;color:#08734f;padding:11px 18px;border-radius:14px;font-weight:900}
+.small-note{font-size:12px;color:#777;margin-top:14px}
+.game{display:none}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.badge{background:#fff1b8;border-radius:14px;padding:9px 13px;font-weight:900}
+.progress{height:13px;background:#f8dce2;border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#20b982,#a6df51);transition:width .4s}
+.arena{background:linear-gradient(180deg,#d9f7ff,#e9fff0);border:3px solid white;border-radius:24px;padding:12px;margin-bottom:16px;position:relative;overflow:hidden}
+.sky{display:flex;justify-content:space-around;font-size:clamp(24px,5vw,42px);padding:4px}
+.track{height:82px;background:repeating-linear-gradient(90deg,#f6bd6d 0 42px,#f9ce8d 42px 84px);border-radius:16px;position:relative;border-bottom:8px solid #d88c4a;overflow:hidden}
+.runner{position:absolute;bottom:3px;right:5%;font-size:48px;transition:right .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 3px 1px #5554)}
+.finish{position:absolute;left:8px;bottom:0;font-size:45px}
+.tip{display:flex;gap:10px;align-items:center;background:#fff5c9;border:2px dashed #efc54d;padding:10px 13px;border-radius:16px;margin:12px 0;font-size:13px;font-weight:700}
+.tip strong{white-space:nowrap;color:#a86a00}
+.question-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.question{font-size:clamp(18px,3vw,25px);font-weight:900;line-height:1.8;margin:12px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:#fff;border:2px solid #e8eaf3;border-radius:17px;padding:14px;text-align:right;font-weight:800;color:#303650;transition:.15s;min-height:62px}
+.answer:hover{border-color:#ff8da0;transform:translateY(-2px)}
+.answer:disabled{cursor:default;opacity:.88}
+.answer.correct{background:#d9ffeb;border-color:#24b879;color:#08734f}
+.answer.wrong{background:#ffe0e5;border-color:#ef637c;color:#b72b48}
+.feedback{min-height:34px;text-align:center;font-weight:900;padding:8px;color:#13855c}
+.controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.sound{background:#f0e9ff;color:#6540a0;padding:10px 14px;border-radius:14px;font-weight:800}
+.result{display:none;text-align:center;max-width:760px;margin:16px auto}
+.final-score{font-size:clamp(40px,8vw,72px);font-weight:900;color:#e83e5b}
+.result h2{color:#159b70;font-size:clamp(24px,5vw,36px)}
+.result p{line-height:2;font-weight:700}
+.stars{font-size:42px;letter-spacing:6px}
+footer{text-align:center;padding:20px 8px;font-size:12px;color:#785b68}
+@media(max-width:620px){.fields,.answers{grid-template-columns:1fr}.fields label:first-child{grid-column:auto}.wrap{padding:10px}.panel{border-radius:22px}.topline{justify-content:center}.progress{order:3;flex-basis:100%}.track{height:72px}}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties"></div>
+<div class="wrap">
+<header><div class="brand">🍉 جشن یادگیری شب یلدا</div><div class="designer">طراح: زاهد ـ مربی بهداشت</div></header>
+<section class="hero">
+  <div class="fruit-row">🍉 🍎 🍊 🌰 🍇</div>
+  <h1>قهرمانان کوچولوی شب یلدا</h1>
+  <div class="subtitle">بدو، فکر کن، جواب بده و قهرمان سلامتی شو! 🏃‍♀️✨</div>
+</section>
+
+<section class="panel welcome" id="welcome">
+  <h2>🎉 سلام قهرمان کوچولو! خوش اومدی!</h2>
+  <p>آماده‌ای در مسیر یلدایی بدوی و با انتخاب‌های سالم امتیاز بگیری؟</p>
+  <div class="fields">
+    <label>نام و نام خانوادگی
+      <input id="studentName" type="text" maxlength="45" placeholder="مثلاً: سارا احمدی" autocomplete="name">
+    </label>
+    <label>نام کلاس
+      <input id="className" type="text" maxlength="25" placeholder="مثلاً: سوم الف">
+    </label>
+  </div>
+  <p style="margin:20px 0"><button class="primary" id="startBtn">شروع ماجراجویی 🚀</button></p>
+  <div class="small-note">۱۰ مرحله هیجان‌انگیز • هر پاسخ درست ۱۰ امتیاز • بیشترین امتیاز: ۱۰۰</div>
+</section>
+
+<section class="panel game" id="game">
+  <div class="topline">
+    <div class="badge" id="playerTag">قهرمان: —</div>
+    <div class="badge">🏆 امتیاز: <span id="score">۰</span> / ۱۰۰</div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="badge">مرحله <span id="step">۱</span> از ۱۰</div>
+  </div>
+  <div class="arena">
+    <div class="sky"><span>☁️</span><span>🌞</span><span>🍉</span><span>☁️</span></div>
+    <div class="track"><div class="runner" id="runner">🏃‍♂️</div><div class="finish">🏁</div></div>
+  </div>
+  <div class="tip"><strong>💡 نکته یلدایی</strong><span id="tipText">یلدا فرصتی برای شادی و دورهمی خانواده است.</span></div>
+  <div class="question-head"><span class="badge">🧠 چالش قهرمان</span><span class="badge" id="pointsBadge">۱۰ امتیاز</span></div>
+  <div class="question" id="questionText"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="controls">
+    <button class="sound" id="musicBtn">🔊 موسیقی: روشن</button>
+    <button class="primary" id="nextBtn" disabled>مرحله بعدی ➜</button>
+  </div>
+</section>
+
+<section class="panel result" id="result">
+  <div class="stars" id="resultStars">🌟🍉🌟</div>
+  <h2 id="resultTitle">آفرین قهرمان!</h2>
+  <div class="final-score"><span id="finalScore">۰</span><span style="font-size:22px"> از ۱۰۰</span></div>
+  <p id="resultMessage"></p>
+  <p id="resultStudent"></p>
+  <button class="primary" id="restartBtn">🔄 شروع دوباره</button>
+</section>
+<footer>با آرزوی تندرستی و شادی در بلندترین شب سال ❤️ | زاهد ـ مربی بهداشت</footer>
+</div>
+
+<script>
+const questions=[
+ {q:"برای پذیرایی شب یلدا کدام آجیل انتخاب سالم‌تری است؟",a:["آجیل کم‌نمک و بدون نمک اضافه","آجیل خیلی شور","خوردن آجیل به جای شام","فقط خوراکی‌های شیرین"],c:0,tip:"آجیل و خشکبار کم‌نمک را به مقدار کم و متعادل بخوریم."},
+ {q:"وقتی در جمع خانوادگی یلدا هستیم، بهتر است چه کار کنیم؟",a:["مدام با موبایل بازی کنیم","موبایل را کنار بگذاریم و با خانواده گفتگو کنیم","تنها در اتاق بمانیم","با صدای بلند تلویزیون را تماشا کنیم"],c:1,tip:"یلدا فرصت خوبی برای گفت‌وگو، قصه‌گویی و بازی با خانواده است."},
+ {q:"برای پیشگیری از انتقال بیماری‌ها پیش از خوردن خوراکی‌ها چه کنیم؟",a:["فقط دستمال برداریم","دست‌ها را با آب و صابون بشوییم","دست‌ها را به لباس بمالیم","نیازی به شستن دست نیست"],c:1,tip:"دست‌ها را پیش از خوردن و پس از دستشویی با آب و صابون بشوییم."},
+ {q:"اگر خوراکی‌های خوشمزه زیادی روی میز باشد، بهترین کار چیست؟",a:["تا جایی که می‌توانیم بخوریم","خیلی سریع غذا بخوریم","به اندازه نیاز بخوریم و زیاده‌روی نکنیم","شام را حذف کنیم و فقط شیرینی بخوریم"],c:2,tip:"آرام غذا بخوریم، به پیام سیری بدن توجه کنیم و پرخوری نکنیم."},
+ {q:"کدام انتخاب درباره میوه‌های شب یلدا بهتر است؟",a:["میوه فصل را به اندازه مصرف کنیم","هرچقدر می‌توانیم میوه بخوریم","فقط آب‌نبات بخوریم","میوه را نشسته بخوریم"],c:0,tip:"هندوانه، انار و دیگر میوه‌ها را پس از شست‌وشوی درست و به اندازه بخوریم."},
+ {q:"پیش از بریدن هندوانه و انار چه کاری لازم است؟",a:["فقط چاقو را بشوییم","پوست میوه را زیر آب روان بشوییم","میوه را روی زمین بگذاریم","نیازی به شستن نیست"],c:1,tip:"پوست میوه را پیش از بریدن بشوییم تا آلودگی به داخل آن منتقل نشود."},
+ {q:"اگر عطسه یا سرفه‌مان گرفت، بهتر است چه کنیم؟",a:["به سمت خوراکی‌ها سرفه کنیم","جلوی دهان و بینی را با دستمال یا آرنج بگیریم","دستمال را به دیگران بدهیم","هیچ کاری نکنیم"],c:1,tip:"هنگام سرفه و عطسه از دستمال یا آرنج استفاده کنیم و دست‌ها را بشوییم."},
+ {q:"کدام رفتار در مهمانی یلدا نشانه رعایت بهداشت است؟",a:["استفاده مشترک از لیوان","چشیدن غذای دیگران با قاشق خودمان","استفاده از لیوان و قاشق شخصی","خوردن خوراکی افتاده روی زمین"],c:2,tip:"از لیوان، قاشق و وسایل شخصی خودمان استفاده کنیم."},
+ {q:"برای داشتن یک شب یلدای شاد و سالم چه کاری خوب است؟",a:["تمام شب بیدار بمانیم","کمی بازی و تحرک داشته باشیم و به‌موقع بخوابیم","فقط خوراکی بخوریم","هیچ استراحتی نکنیم"],c:1,tip:"بازی، خنده و تحرک خوب است؛ خواب کافی هم برای بدن ضروری است."},
+ {q:"بهترین کار پس از پایان مهمانی و خوردن خوراکی‌ها چیست؟",a:["بشقاب‌ها را رها کنیم","دست‌ها را نشوییم","در مرتب‌کردن و تمیزکردن کمک کنیم","خوراکی‌ها را بدون پوشش رها کنیم"],c:2,tip:"در جمع‌کردن سفره کمک کنیم و مواد غذایی را درست و پوشیده نگهداری کنیم."}
+];
+const tips=questions.map(x=>x.tip);
+let index=0,score=0,answered=false,audioCtx=null,musicTimer=null,musicOn=true;
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function makeFloaties(){const box=$("floaties");const colors=["#ff5470","#ffd65a","#27bd8b","#8d78e8","#ff9f43"];for(let i=0;i<34;i++){let f=document.createElement("i");f.className="flake";f.style.left=Math.random()*100+"%";f.style.background=colors[i%colors.length];f.style.animationDuration=(7+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*18)+"s";f.style.transform=`rotate(${Math.random()*180}deg)`;f.style.width=(6+Math.random()*7)+"px";f.style.height=(9+Math.random()*9)+"px";box.appendChild(f)}}
+function audio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tone(freq,duration=.18,type="sine",vol=.06,delay=0){if(!musicOn&&type==="ambient")return;const c=audio();const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,c.currentTime+delay);g.gain.exponentialRampToValueAtTime(vol,c.currentTime+delay+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+delay+duration);o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+duration+.04)}
+function startMusic(){stopMusic();if(!musicOn)return;let notes=[392,494,587,494,440,523,659,523];let i=0;musicTimer=setInterval(()=>{if(musicOn)tone(notes[i++%notes.length],.34,"sine",.018)},560)}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
+function happy(){[523,659,784,1046].forEach((n,i)=>tone(n,.22,"triangle",.07,i*.09))}
+function sad(){[330,277,220].forEach((n,i)=>tone(n,.22,"sine",.055,i*.13))}
+function confetti(){const colors=["#ff5470","#ffd65a","#22bd8a","#8e78e8","#ff9f43"];for(let i=0;i<65;i++){let p=document.createElement("i");p.style.cssText=`position:fixed;z-index:9;top:-20px;left:${Math.random()*100}vw;width:9px;height:14px;background:${colors[i%5]};border-radius:3px;pointer-events:none;`;document.body.appendChild(p);let x=(Math.random()-.5)*180;let anim=p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${x}px,${innerHeight+80}px) rotate(${Math.random()*900}deg)`,opacity:.9}],{duration:1800+Math.random()*1500,easing:"cubic-bezier(.2,.7,.4,1)"});anim.onfinish=()=>p.remove()}}
+function showQuestion(){answered=false;$("nextBtn").disabled=true;$("feedback").textContent="";let item=questions[index];$("step").textContent=fa(index+1);$("score").textContent=fa(score);$("progressBar").style.width=(index/questions.length*100)+"%";$("runner").style.right=(5+index*8.7)+"%";$("questionText").textContent=item.q;$("tipText").textContent=item.tip;$("answers").innerHTML="";item.a.forEach((text,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=["الف) ","ب) ","ج) ","د) "][i]+text;b.onclick=()=>choose(i,b);$("answers").appendChild(b)})}
+function choose(choice,button){if(answered)return;answered=true;let item=questions[index],buttons=[...$("answers").children];buttons.forEach(b=>b.disabled=true);if(choice===item.c){score+=10;button.classList.add("correct");$("feedback").textContent="آفرین قهرمان! پاسخ درست بود 🌟";$("feedback").style.color="#13855c";happy();confetti()}else{button.classList.add("wrong");buttons[item.c].classList.add("correct");$("feedback").textContent="اشکالی نداره! با هم یاد می‌گیریم 💗";$("feedback").style.color="#c43b58";sad()}$("score").textContent=fa(score);$("progressBar").style.width=((index+1)/questions.length*100)+"%";$("nextBtn").disabled=false;$("nextBtn").textContent=index===questions.length-1?"دیدن نتیجه 🏆":"مرحله بعدی ➜"}
+function finish(){stopMusic();$("game").style.display="none";$("result").style.display="block";$("finalScore").textContent=fa(score);let name=$("studentName").value.trim();$("resultStudent").textContent=`قهرمان عزیز: ${name} | کلاس: ${$("className").value.trim()}`;if(score>=80){$("resultTitle").textContent=`هزار آفرین گلم ${name} ❤️`; $("resultMessage").textContent="تو یک قهرمان آگاه و مهربان هستی! انتخاب‌های سالم شب یلدا را خیلی خوب یاد گرفتی."; $("resultStars").textContent="💖🌟🍉🌟💖";for(let i=0;i<3;i++)setTimeout(confetti,i*550);for(let i=0;i<3;i++)setTimeout(()=>{tone(784,.3,"triangle",.07);tone(988,.3,"triangle",.06,.12)},i*400)}else{$("resultTitle").textContent="آفرین که تلاش کردی! 🌷";$("resultMessage").textContent="هر بار تمرین کنیم، چیزهای بیشتری یاد می‌گیریم. دوباره بازی کن تا قهرمان سلامتی شوی!";$("resultStars").textContent="🍎⭐🍎"}}
+$("startBtn").onclick=()=>{let n=$("studentName").value.trim(),cl=$("className").value.trim();if(!n||!cl){alert("قهرمان کوچولو، لطفاً نام و نام خانوادگی و نام کلاس را بنویس.");return}audio();index=0;score=0;$("welcome").style.display="none";$("result").style.display="none";$("game").style.display="block";$("playerTag").textContent="قهرمان: "+n;startMusic();showQuestion();window.scrollTo({top:0,behavior:"smooth"})};
+$("nextBtn").onclick=()=>{if(!answered)return;if(index===questions.length-1){finish()}else{index++;showQuestion()}};
+$("musicBtn").onclick=()=>{musicOn=!musicOn;$("musicBtn").textContent=musicOn?"🔊 موسیقی: روشن":"🔇 موسیقی: خاموش";if(musicOn){audio();startMusic()}else stopMusic()};
+$("restartBtn").onclick=()=>{$("result").style.display="none";$("welcome").style.display="block";$("studentName").value="";$("className").value="";window.scrollTo({top:0,behavior:"smooth"})};
+makeFloaties();
+</script>
+</body>
+</html>
